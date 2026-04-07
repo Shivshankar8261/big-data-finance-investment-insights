@@ -140,7 +140,7 @@ def yearly_macro_view(df: pd.DataFrame) -> None:
         legend=dict(orientation="h", y=1.1),
         margin=dict(l=20, r=20, t=20, b=20),
     )
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
 
 def bitcoin_vs_gold(df: pd.DataFrame) -> None:
@@ -178,7 +178,7 @@ def bitcoin_vs_gold(df: pd.DataFrame) -> None:
         legend=dict(orientation="h", y=1.1),
         margin=dict(l=20, r=20, t=20, b=20),
     )
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
 
 def sentiment_signal(df: pd.DataFrame) -> None:
@@ -198,7 +198,7 @@ def sentiment_signal(df: pd.DataFrame) -> None:
         color_discrete_map={"Buy": "#43A047", "Hold": "#1E88E5", "Sell": "#E53935"},
         labels={"size": "Count", "market_sentiment": "Market Sentiment"},
     )
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
 
 def sector_performance(df: pd.DataFrame) -> None:
@@ -218,7 +218,7 @@ def sector_performance(df: pd.DataFrame) -> None:
         template="plotly_white",
         labels={"avg_close": "Average Closing Price", "sector": "Sector"},
     )
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
 
 def macro_correlation(df: pd.DataFrame) -> None:
@@ -251,7 +251,7 @@ def macro_correlation(df: pd.DataFrame) -> None:
         template="plotly_white",
     )
     fig.update_layout(height=650, margin=dict(l=20, r=20, t=20, b=20))
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
 
 def stock_explorer(df: pd.DataFrame) -> None:
@@ -271,7 +271,7 @@ def stock_explorer(df: pd.DataFrame) -> None:
     monthly = (
         plot_df.set_index("date_parsed")
         .groupby("stock_name")["closing_price"]
-        .resample("M")
+        .resample("ME")
         .mean()
         .reset_index()
     )
@@ -284,7 +284,7 @@ def stock_explorer(df: pd.DataFrame) -> None:
         template="plotly_white",
         labels={"date_parsed": "Date", "closing_price": "Monthly Avg Closing Price"},
     )
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
 
     latest = (
         plot_df.sort_values("date_parsed")
@@ -292,7 +292,7 @@ def stock_explorer(df: pd.DataFrame) -> None:
         .tail(1)[["stock_name", "date_parsed", "closing_price", "market_regime", "trading_signal"]]
         .sort_values("closing_price", ascending=False)
     )
-    st.dataframe(latest, use_container_width=True)
+    st.dataframe(latest, width="stretch")
 
 
 def anomaly_risk_panel(df: pd.DataFrame) -> None:
@@ -310,7 +310,7 @@ def anomaly_risk_panel(df: pd.DataFrame) -> None:
                 template="plotly_white",
                 title="Anomaly Flag Distribution",
             )
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(fig, width="stretch")
         else:
             st.info("`anomaly_flag` column not available.")
 
@@ -326,7 +326,7 @@ def anomaly_risk_panel(df: pd.DataFrame) -> None:
                 template="plotly_white",
                 title="Volatility Regime Distribution",
             )
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(fig, width="stretch")
         else:
             st.info("`volatility_regime` column not available.")
 
@@ -363,7 +363,7 @@ def main() -> None:
     with tab3:
         anomaly_risk_panel(filtered)
         st.subheader("Filtered Data Snapshot")
-        st.dataframe(filtered.head(1000), use_container_width=True)
+        st.dataframe(filtered.head(1000), width="stretch")
 
     st.markdown(
         """
